@@ -3,41 +3,65 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Neetcode Roadmap Lab</title>
+    <title>NeetCode Roadmap Lab | Learn DSA Step by Step</title>
+    <meta name="description" content="A FreeCodeCamp-inspired path for mastering LeetCode patterns. Learn algorithms step by step with guided practice." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:wght@400;600&family=Space+Grotesk:wght@400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <div class="page">
+      <!-- Navigation -->
+      <nav class="navbar">
+        <div class="logo">
+          <div class="logo-icon">N</div>
+          <span class="logo-text">NeetCode Lab</span>
+        </div>
+        <div class="nav-actions">
+          <div class="streak-badge" id="streak-badge">
+            <span class="fire">🔥</span>
+            <span id="streak-count">0</span> day streak
+          </div>
+          <div class="search-container">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" id="search-input" placeholder="Search problems... (Ctrl+K)" />
+          </div>
+        </div>
+      </nav>
+
+      <!-- Hero Section -->
       <header class="hero">
         <div class="hero-copy">
-          <p class="eyebrow">practice lab</p>
-          <h1>Neetcode Roadmap Lab</h1>
+          <p class="eyebrow">📚 Practice Lab</p>
+          <h1>Master DSA with <span>Step-by-Step</span> Guidance</h1>
           <p class="lead">
-            A freeCodeCamp-inspired path for Neetcode patterns. Learn one pattern
-            at a time, solve curated drills, and keep progress locally.
+            Combining FreeCodeCamp's interactive learning approach with LeetCode's problem-solving methodology. 
+            Learn patterns, understand concepts, and build confidence one problem at a time.
           </p>
           <div class="hero-actions">
-            <button class="primary" id="start-roadmap">Start the roadmap</button>
-            <button class="ghost" id="shuffle-focus">Shuffle focus</button>
+            <button class="primary" id="start-roadmap">
+              <span>🚀</span> Start Learning
+            </button>
+            <button class="ghost" id="shuffle-focus">
+              <span>🎲</span> Random Challenge
+            </button>
           </div>
         </div>
         <div class="hero-panel">
           <div class="stat-card">
-            <p class="stat-label">Total lessons</p>
+            <p class="stat-label">Total Problems</p>
             <p class="stat-value" id="stat-total">0</p>
           </div>
           <div class="stat-card">
             <p class="stat-label">Completed</p>
-            <p class="stat-value" id="stat-complete">0</p>
+            <p class="stat-value success" id="stat-complete">0</p>
           </div>
           <div class="stat-card">
-            <p class="stat-label">Completion</p>
+            <p class="stat-label">Progress</p>
             <p class="stat-value" id="stat-percent">0%</p>
           </div>
           <div class="progress-track" aria-hidden="true">
@@ -46,25 +70,80 @@
         </div>
       </header>
 
-      <section class="focus" aria-live="polite">
-        <div>
-          <p class="eyebrow">today's focus</p>
-          <h2 id="focus-title">Pick a lesson to begin</h2>
-          <p class="focus-detail" id="focus-detail">
-            We will suggest a lesson from the roadmap once you start.
-          </p>
+      <!-- Bridge Section - Connecting FreeCodeCamp & LeetCode -->
+      <section class="bridge">
+        <div class="bridge-item">
+          <div class="bridge-icon">🏕️</div>
+          <h3>FreeCodeCamp Style</h3>
+          <p>Learn with guided, step-by-step instructions. Each concept builds on the previous one, just like FreeCodeCamp's curriculum.</p>
         </div>
-        <button class="primary" id="focus-jump">Go to lesson</button>
+        <div class="bridge-item">
+          <div class="bridge-icon">🌉</div>
+          <h3>The Bridge</h3>
+          <p>We combine structured learning with real coding challenges. Understand the "why" before tackling the "how".</p>
+        </div>
+        <div class="bridge-item">
+          <div class="bridge-icon">💻</div>
+          <h3>LeetCode Problems</h3>
+          <p>Practice with curated problems from the NeetCode roadmap. Build interview-ready skills with proven patterns.</p>
+        </div>
       </section>
 
+      <!-- Today's Focus -->
+      <section class="focus" aria-live="polite">
+        <div class="focus-content">
+          <p class="eyebrow">🎯 Today's Focus</p>
+          <h2 id="focus-title">Pick a lesson to begin</h2>
+          <p class="focus-detail" id="focus-detail">
+            We'll suggest a problem based on your progress. Start with fundamentals and work your way up!
+          </p>
+        </div>
+        <div class="focus-actions">
+          <div class="timer-display" id="timer">
+            <span id="timer-time">00:00</span>
+            <div class="timer-controls">
+              <button class="timer-btn" id="timer-start" title="Start Timer">▶</button>
+              <button class="timer-btn" id="timer-reset" title="Reset Timer">↺</button>
+            </div>
+          </div>
+          <button class="primary" id="focus-jump">Go to Problem</button>
+        </div>
+      </section>
+
+      <!-- Learning Path Features -->
+      <section class="features">
+        <div class="feature-card">
+          <div class="feature-icon">📖</div>
+          <h4>Guided Steps</h4>
+          <p>Each problem comes with detailed step-by-step guidance to help you understand the approach before coding.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💡</div>
+          <h4>Progressive Hints</h4>
+          <p>Stuck? Reveal hints one at a time to nudge you in the right direction without spoiling the solution.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📝</div>
+          <h4>Personal Notes</h4>
+          <p>Add your own notes to each problem. Your insights are saved locally for future review sessions.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⏱️</div>
+          <h4>Practice Timer</h4>
+          <p>Track your solving time. Build speed through consistent practice and beat your personal records.</p>
+        </div>
+      </section>
+
+      <!-- Main Layout -->
       <section class="layout">
         <aside class="map">
           <div class="map-head">
-            <h2>Roadmap</h2>
+            <h2>📍 Roadmap</h2>
             <div class="filters" role="tablist" aria-label="Lesson filters">
               <button class="filter is-active" data-filter="all">All</button>
-              <button class="filter" data-filter="open">Open</button>
+              <button class="filter" data-filter="open">To Do</button>
               <button class="filter" data-filter="done">Done</button>
+              <button class="filter" data-filter="bookmarked">⭐ Saved</button>
             </div>
           </div>
           <ul class="module-list" id="module-list"></ul>
@@ -76,7 +155,7 @@
               <p class="eyebrow" id="module-stage">Stage</p>
               <h2 id="module-title">Choose a module</h2>
               <p class="module-focus" id="module-focus">
-                Pick a module on the left to see its lessons.
+                Pick a module on the left to see its problems. Each module focuses on a specific pattern.
               </p>
             </div>
             <div class="board-count" id="module-count">0 / 0</div>
@@ -85,20 +164,37 @@
         </main>
       </section>
 
+      <!-- Footer -->
       <section class="footer">
-        <div>
-          <h3>How this works</h3>
+        <div class="footer-card">
+          <h3>🎓 How This Works</h3>
           <p>
-            Each lesson includes a goal, approach, example, starter code, and a
-            guided step plan. Mark lessons complete to track progress. Data is
-            stored locally in your browser.
+            <strong>Step 1:</strong> Read the problem goal and understand what's being asked.<br>
+            <strong>Step 2:</strong> Study the approach section to learn the strategy.<br>
+            <strong>Step 3:</strong> Follow the guided steps to implement your solution.<br>
+            <strong>Step 4:</strong> Use hints if stuck, but try to solve it yourself first.<br>
+            <strong>Step 5:</strong> Take notes on patterns you discover for future reference.<br>
+            <strong>Step 6:</strong> Mark complete and move to the next challenge!
           </p>
         </div>
         <div class="footer-panel">
-          <p class="eyebrow">next step</p>
-          <p class="footer-cta">Finish a module, then redo the drills without help.</p>
+          <p class="eyebrow">💪 Pro Tip</p>
+          <p class="footer-cta">After completing a module, revisit the problems without looking at hints. Spaced repetition is key to mastery!</p>
         </div>
       </section>
+
+      <!-- Keyboard Shortcuts Modal (hidden by default) -->
+      <div class="shortcuts-modal" id="shortcuts-modal" style="display: none;">
+        <div class="shortcuts-content">
+          <h3>⌨️ Keyboard Shortcuts</h3>
+          <ul>
+            <li><span class="kbd">Ctrl</span> + <span class="kbd">K</span> - Search</li>
+            <li><span class="kbd">Ctrl</span> + <span class="kbd">→</span> - Next Problem</li>
+            <li><span class="kbd">Ctrl</span> + <span class="kbd">←</span> - Previous Problem</li>
+            <li><span class="kbd">Esc</span> - Close Modal</li>
+          </ul>
+        </div>
+      </div>
     </div>
     <script src="app.js"></script>
   </body>
